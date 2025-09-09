@@ -9,6 +9,7 @@ import { getWorkspacesByUserId } from "@/db/workspaces"
 import { convertBlobToBase64 } from "@/lib/blob-to-b64"
 import {
   fetchHostedModels,
+  fetchLocalModels,
   fetchOllamaModels,
   fetchOpenRouterModels
 } from "@/lib/models/fetch-models"
@@ -148,6 +149,12 @@ export const GlobalState: FC<GlobalStateProps> = ({ children }) => {
         const localModels = await fetchOllamaModels()
         if (!localModels) return
         setAvailableLocalModels(localModels)
+      }
+
+      // ahora tu modelo agro
+      const agroModel = await fetchLocalModels()
+      if (agroModel) {
+        setAvailableLocalModels(prev => [...prev, ...agroModel])
       }
     })()
   }, [])

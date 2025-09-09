@@ -7,6 +7,9 @@ export type LLMID =
   | MistralLLMID
   | GroqLLMID
   | PerplexityLLMID
+  | CustomLLMID
+
+export type CustomLLMID = "agro" // custom agro api
 
 // OpenAI Models (UPDATED 5/13/24)
 export type OpenAILLMID =

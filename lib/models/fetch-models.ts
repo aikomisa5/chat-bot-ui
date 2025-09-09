@@ -111,3 +111,24 @@ export const fetchOpenRouterModels = async () => {
     toast.error("Error fetching Open Router models: " + error)
   }
 }
+
+export const fetchLocalModels = async () => {
+  try {
+    // Podés hacer un fetch a tu backend si querés listar dinámicamente modelos
+    // pero para empezar con algo fijo alcanza con devolver un array
+    const localModels: LLM[] = [
+      {
+        modelId: "agro",
+        modelName: "Agro",
+        provider: "custom",
+        hostedId: "agro",
+        platformLink: "",
+        imageInput: false
+      }
+    ]
+
+    return localModels
+  } catch (error) {
+    console.warn("Error fetching Local API models: " + error)
+  }
+}
